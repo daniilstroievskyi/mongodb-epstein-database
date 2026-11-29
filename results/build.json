@@ -1,0 +1,222 @@
+{
+  "_id": "build",
+  "status": "complete",
+  "schema_version": "z3-model-1",
+  "snapshot": {
+    "repo": "kabasshouse/epstein-data",
+    "revision": "133ef9f0a539fafc270cde8fa8638dc38d89968d",
+    "manifest_sha256": "310e8fc9e7ae8ff2e44c28c97fb0364c20ee6fbd913f0e374dd7d0f64f46bfeb",
+    "id": "133ef9f0a539-310e8fc9e7ae-z3-model-1"
+  },
+  "unicode_version": "15.1.0",
+  "started_at": "2026-11-29 14:46:15.976000+00:00",
+  "counts": {
+    "documents": {
+      "source": 1424673,
+      "mongo": 1424673,
+      "ok": true
+    },
+    "chunks": {
+      "source": 2193090,
+      "mongo": 2193090,
+      "ok": true
+    },
+    "entities": {
+      "source": 10629198,
+      "mongo": 10629198,
+      "ok": true
+    },
+    "persons": {
+      "source": 1614,
+      "mongo": 1614,
+      "ok": true
+    },
+    "kg_entities": {
+      "source": 467,
+      "mongo": 467,
+      "ok": true
+    },
+    "kg_relationships": {
+      "source": 2198,
+      "mongo": 2198,
+      "ok": true
+    },
+    "derived_events": {
+      "source": 3038,
+      "mongo": 3038,
+      "ok": true
+    },
+    "event_participants": {
+      "source": 5751,
+      "mongo": 5751,
+      "ok": true
+    },
+    "event_sources": {
+      "source": 21910,
+      "mongo": 21910,
+      "ok": true
+    },
+    "financial_transactions": {
+      "source": 49770,
+      "mongo": 49770,
+      "ok": true
+    },
+    "communication_records": {
+      "source": 128,
+      "mongo": 128,
+      "ok": true
+    },
+    "curated_docs": {
+      "source": 5766,
+      "mongo": 5766,
+      "ok": true
+    },
+    "provenance/runs": {
+      "source": 123,
+      "mongo": 123,
+      "ok": true
+    },
+    "provenance/files": {
+      "source": 1387775,
+      "mongo": 1387775,
+      "ok": true
+    },
+    "document_texts": {
+      "source": 1424673,
+      "mongo": 1424673,
+      "ok": true
+    }
+  },
+  "finished_at": "2026-11-29 14:55:05.922000+00:00",
+  "k1_max_event_days": 13,
+  "largest_bson": {
+    "_meta": {
+      "bytes": 356,
+      "_id": "build"
+    },
+    "chunks": {
+      "bytes": 1023719,
+      "_id": 2332740
+    },
+    "communication_records": {
+      "bytes": 693,
+      "_id": 36295
+    },
+    "curated_docs": {
+      "bytes": 5050,
+      "_id": 468
+    },
+    "document_texts": {
+      "bytes": 13315799,
+      "_id": 1329618
+    },
+    "documents": {
+      "bytes": 393438,
+      "_id": 1433609
+    },
+    "events": {
+      "bytes": 8690,
+      "_id": 8487
+    },
+    "kg_entities": {
+      "bytes": 434,
+      "_id": 3
+    },
+    "kg_relationships": {
+      "bytes": 572,
+      "_id": 5662
+    },
+    "mentions": {
+      "bytes": 3624,
+      "_id": 9461358
+    },
+    "persons": {
+      "bytes": 332,
+      "_id": 688
+    },
+    "provenance_files": {
+      "bytes": 915,
+      "_id": {
+        "file_key": "EFTA01726367",
+        "run_id": "2f82c438-cb50-4012-831d-d7be69aac62c"
+      }
+    },
+    "provenance_runs": {
+      "bytes": 527,
+      "_id": "7b2b2602-ee76-4a2d-b69b-a1f8f6ad8594"
+    },
+    "transactions": {
+      "bytes": 1816,
+      "_id": 54641
+    },
+    "values": {
+      "bytes": 22207,
+      "_id": "value:84cd9bce3597432d0c15"
+    }
+  },
+  "seconds": {
+    "prepare links": 215.1,
+    "documents + texts": 61.2,
+    "document values": 27.9,
+    "values": 14.1,
+    "mentions": 68.1,
+    "chunks": 51.9,
+    "events": 0.1,
+    "transactions": 1.2,
+    "reference layers": 17.7,
+    "indexes": 24.9,
+    "completeness check": 16.5,
+    "source issues": 8.0,
+    "document sizes": 23.0
+  },
+  "source_issues": {
+    "mention_links": {
+      "confirmed": 4276193,
+      "document_not_found": 41,
+      "unsupported_type": 6352964
+    },
+    "event_source_links": {
+      "resolved": 5259,
+      "unresolved": 16651
+    },
+    "transaction_links": {
+      "resolved": 49770
+    },
+    "communication_links": {
+      "resolved": 128
+    },
+    "date_status": {
+      "documents": {
+        "unparsable": 7135,
+        "missing": 637074,
+        "out_of_window": 1007,
+        "imprecise": 28937,
+        "usable": 750520
+      },
+      "events.start": {
+        "usable": 3012,
+        "missing": 26
+      },
+      "events.end": {
+        "missing": 2973,
+        "usable": 65
+      },
+      "transactions": {
+        "missing": 269,
+        "usable": 49501
+      },
+      "communication_records": {
+        "unparsable": 2,
+        "usable": 120,
+        "missing": 6
+      }
+    },
+    "interval_status": {
+      "valid": 3012,
+      "undated": 26
+    },
+    "missing_amounts": 551,
+    "texts_with_nul": 11,
+    "chunks_with_nul": 15
+  }
+}

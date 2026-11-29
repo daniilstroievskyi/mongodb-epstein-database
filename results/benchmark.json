@@ -1,0 +1,862 @@
+{
+  "snapshot": "133ef9f0a539-310e8fc9e7ae-z3-model-1",
+  "runs": 10,
+  "timeout_s": 30,
+  "environment": {
+    "os": "Windows-11-10.0.26200-SP0",
+    "cpu": "Intel(R) Core(TM) i7-14650HX",
+    "cpu_cores_threads": "16/24",
+    "ram_gib": 15.8,
+    "disk": "SKHynix_HFS001TEJ9X115N SSD NVMe",
+    "docker": "29.8.2",
+    "docker_vm": "Docker Desktop, kernel 6.6.87.2-microsoft-standard-WSL2, 24 CPUs, 8204214272 bytes",
+    "container_limits": {
+      "mongo": {
+        "cpus": 4.0,
+        "memory_gib": 3.0
+      },
+      "postgres": {
+        "cpus": 4.0,
+        "memory_gib": 3.0
+      }
+    },
+    "mongodb": "8.0.38",
+    "mongodb_storage_options": {
+      "wiredTiger": {
+        "engineConfig": {
+          "cacheSizeGB": 1.5
+        }
+      }
+    },
+    "postgresql": "18.3 (Debian 18.3-1.pgdg12+1)",
+    "postgresql_settings": {
+      "effective_cache_size": "5242888kB",
+      "max_parallel_workers_per_gather": "2",
+      "random_page_cost": "1.1",
+      "shared_buffers": "163848kB",
+      "work_mem": "65536kB"
+    },
+    "python": "3.13.7",
+    "packages": {
+      "pymongo": "4.20.2",
+      "psycopg": "3.3.6",
+      "duckdb": "1.5.5"
+    },
+    "client": "the Python client runs natively on Windows; both databases run in Docker Desktop's Linux VM and are reached through 127.0.0.1, the same path for both systems"
+  },
+  "costs": {
+    "mongodb_import_s": {
+      "prepare links": 215.1,
+      "documents + texts": 61.2,
+      "document values": 27.9,
+      "values": 14.1,
+      "mentions": 68.1,
+      "chunks": 51.9,
+      "events": 0.1,
+      "transactions": 1.2,
+      "reference layers": 17.7,
+      "indexes": 24.9,
+      "completeness check": 16.5,
+      "source issues": 8.0,
+      "document sizes": 23.0
+    },
+    "mongodb_import_total_s": 529.7,
+    "postgresql_preparation_s": 28.3,
+    "source_parquet_bytes": 1453381045,
+    "mongodb": {
+      "database": {
+        "dataSize": 12050754119.0,
+        "storageSize": 4444098560.0,
+        "indexSize": 646483968.0,
+        "totalSize": 5090582528.0
+      },
+      "collections": {
+        "_meta": {
+          "documents": 1,
+          "data_bytes": 2864,
+          "storage_bytes": 36864,
+          "index_bytes": 20480,
+          "indexes": {
+            "_id_": 20480
+          }
+        },
+        "chunks": {
+          "documents": 2193090,
+          "data_bytes": 4486641257,
+          "storage_bytes": 1575436288,
+          "index_bytes": 70406144,
+          "indexes": {
+            "_id_": 29200384,
+            "doc_1_index_missing_1_index_1__id_1": 41205760
+          }
+        },
+        "communication_records": {
+          "documents": 128,
+          "data_bytes": 82447,
+          "storage_bytes": 28672,
+          "index_bytes": 20480,
+          "indexes": {
+            "_id_": 20480
+          }
+        },
+        "curated_docs": {
+          "documents": 5766,
+          "data_bytes": 5960867,
+          "storage_bytes": 2748416,
+          "index_bytes": 81920,
+          "indexes": {
+            "_id_": 81920
+          }
+        },
+        "document_texts": {
+          "documents": 1424673,
+          "data_bytes": 3263350173,
+          "storage_bytes": 1341648896,
+          "index_bytes": 19095552,
+          "indexes": {
+            "_id_": 19095552
+          }
+        },
+        "documents": {
+          "documents": 1424673,
+          "data_bytes": 1752688495,
+          "storage_bytes": 912773120,
+          "index_bytes": 318091264,
+          "indexes": {
+            "_id_": 18984960,
+            "file_key_1": 18534400,
+            "day_-1__id_1": 21024768,
+            "dataset_1_day_-1__id_1": 21995520,
+            "type.norm_1_day_-1__id_1": 22097920,
+            "dataset_1_type.norm_1_day_-1__id_1": 22433792,
+            "values.v_1_day_-1__id_1": 93327360,
+            "values.v_1_dataset_1_day_-1__id_1": 99692544
+          }
+        },
+        "events": {
+          "documents": 3038,
+          "data_bytes": 4234652,
+          "storage_bytes": 970752,
+          "index_bytes": 172032,
+          "indexes": {
+            "_id_": 49152,
+            "interval.status_1_interval.start_1__id_1": 73728,
+            "interval.status_1__id_1": 49152
+          }
+        },
+        "kg_entities": {
+          "documents": 467,
+          "data_bytes": 82578,
+          "storage_bytes": 36864,
+          "index_bytes": 24576,
+          "indexes": {
+            "_id_": 24576
+          }
+        },
+        "kg_relationships": {
+          "documents": 2198,
+          "data_bytes": 494011,
+          "storage_bytes": 98304,
+          "index_bytes": 40960,
+          "indexes": {
+            "_id_": 40960
+          }
+        },
+        "mentions": {
+          "documents": 10629198,
+          "data_bytes": 1500429368,
+          "storage_bytes": 314269696,
+          "index_bytes": 136081408,
+          "indexes": {
+            "_id_": 136081408
+          }
+        },
+        "persons": {
+          "documents": 1614,
+          "data_bytes": 338505,
+          "storage_bytes": 122880,
+          "index_bytes": 32768,
+          "indexes": {
+            "_id_": 32768
+          }
+        },
+        "provenance_files": {
+          "documents": 1387775,
+          "data_bytes": 925837884,
+          "storage_bytes": 262799360,
+          "index_bytes": 89432064,
+          "indexes": {
+            "_id_": 89432064
+          }
+        },
+        "provenance_runs": {
+          "documents": 123,
+          "data_bytes": 60368,
+          "storage_bytes": 32768,
+          "index_bytes": 24576,
+          "indexes": {
+            "_id_": 24576
+          }
+        },
+        "transactions": {
+          "documents": 49770,
+          "data_bytes": 33122722,
+          "storage_bytes": 6021120,
+          "index_bytes": 3334144,
+          "indexes": {
+            "_id_": 602112,
+            "doc_1_day_-1__id_1": 905216,
+            "day_-1__id_1": 909312,
+            "dataset_1_day_-1__id_1": 917504
+          }
+        },
+        "values": {
+          "documents": 328541,
+          "data_bytes": 77427928,
+          "storage_bytes": 27074560,
+          "index_bytes": 9625600,
+          "indexes": {
+            "_id_": 9625600
+          }
+        }
+      },
+      "derived_copies_bytes": {
+        "documents_values": 392335503,
+        "documents_events": 26046374,
+        "documents_text_preview": 655079509,
+        "values_collection (V3 summaries)": 77427928,
+        "values.v multikey indexes": 193019904
+      }
+    },
+    "postgresql": {
+      "database_bytes": 14072755903,
+      "relation_bytes": {
+        "z1 indexes": 2965692416,
+        "z1 tables": 8890597376,
+        "z1_audit indexes": 870367232,
+        "z1_audit tables": 1243103232,
+        "z3_ref indexes": 31940608,
+        "z3_ref tables": 44957696
+      },
+      "extra_z1_indexes_bytes": {
+        "z1.z3_mentions_document": 102187008,
+        "z1.z3_mentions_value": 411295744,
+        "z1.z3_event_sources_event": 704512,
+        "z1.z3_event_sources_file_key": 196608,
+        "z1.z3_event_participants_event": 204800,
+        "z1.z3_transactions_file_key": 499712
+      }
+    }
+  },
+  "cases": [
+    {
+      "name": "d2_common",
+      "op": "D2",
+      "params": {
+        "document_id": "document:427"
+      },
+      "covers": "document with the median number of values (3)",
+      "results_equal": true,
+      "cursor_preparation": null,
+      "systems": {
+        "mongodb": {
+          "first_run_ms": 1.73,
+          "times_ms": [
+            1.25,
+            1.06,
+            0.84,
+            0.84,
+            0.95,
+            0.93,
+            0.85,
+            0.97,
+            1.15,
+            0.85
+          ],
+          "successful": 10,
+          "timeouts": 0,
+          "median_ms": 0.94,
+          "max_ms": 1.25,
+          "commands": 1,
+          "response_bytes": 693
+        },
+        "postgresql": {
+          "first_run_ms": 12.61,
+          "times_ms": [
+            4.47,
+            2.52,
+            2.86,
+            2.34,
+            3.9,
+            2.43,
+            2.75,
+            2.29,
+            3.72,
+            2.46
+          ],
+          "successful": 10,
+          "timeouts": 0,
+          "median_ms": 2.64,
+          "max_ms": 4.47,
+          "commands": 3,
+          "response_bytes": 693
+        }
+      },
+      "plans": {
+        "mongodb": [
+          {
+            "command": "aggregate",
+            "collection": "documents",
+            "stages": [
+              "PROJECTION_DEFAULT",
+              "IDHACK"
+            ],
+            "returned": 1,
+            "keys_examined": 1,
+            "documents_examined": 1,
+            "server_ms": 0
+          }
+        ],
+        "postgresql": [
+          {
+            "nodes": [
+              "Nested Loop Left Join rows=1.00",
+              "Nested Loop Left Join rows=1.00",
+              "Append rows=1.00",
+              "Index Scan using documents_pkey on documents rows=1.00",
+              "Seq Scan on quarantined_documents rows=0.00",
+              "Index Scan using document_types_raw_idx on document_types t rows=1.00",
+              "Index Scan using dates_raw_idx on dates x rows=0.00"
+            ],
+            "server_ms": 0.037
+          },
+          {
+            "nodes": [
+              "Limit rows=3.00",
+              "Sort rows=3.00",
+              "WindowAgg rows=3.00",
+              "Subquery Scan on document_values rows=3.00",
+              "GroupAggregate rows=3.00",
+              "Sort rows=3.00",
+              "Nested Loop Semi Join rows=3.00",
+              "Nested Loop rows=3.00",
+              "Index Scan using z3_mentions_document on mentions m rows=4.00",
+              "Index Scan using value_ids_value_raw_idx on value_ids v rows=0.75",
+              "Materialize rows=1.00",
+              "Append rows=1.00",
+              "Index Scan using documents_pkey on documents rows=1.00"
+            ],
+            "server_ms": 0.087
+          },
+          {
+            "nodes": [
+              "Limit rows=0.00",
+              "Unique rows=0.00",
+              "Sort rows=0.00",
+              "Nested Loop rows=0.00",
+              "Index Scan using z3_event_sources_file_key on event_sources s rows=0.00"
+            ],
+            "server_ms": 0.017
+          }
+        ]
+      }
+    },
+    {
+      "name": "d2_large",
+      "op": "D2",
+      "params": {
+        "document_id": "document:1433609"
+      },
+      "covers": "document with the most values (4200)",
+      "results_equal": true,
+      "cursor_preparation": null,
+      "systems": {
+        "mongodb": {
+          "first_run_ms": 4.89,
+          "times_ms": [
+            1.31,
+            1.59,
+            1.31,
+            1.86,
+            1.35,
+            1.66,
+            1.4,
+            1.62,
+            1.37,
+            1.66
+          ],
+          "successful": 10,
+          "timeouts": 0,
+          "median_ms": 1.5,
+          "max_ms": 1.86,
+          "commands": 1,
+          "response_bytes": 2162
+        },
+        "postgresql": {
+          "first_run_ms": 159.81,
+          "times_ms": [
+            16.07,
+            14.59,
+            15.86,
+            15.18,
+            17.35,
+            14.77,
+            14.71,
+            14.57,
+            15.19,
+            14.82
+          ],
+          "successful": 10,
+          "timeouts": 0,
+          "median_ms": 15.0,
+          "max_ms": 17.35,
+          "commands": 3,
+          "response_bytes": 1980
+        }
+      },
+      "plans": {
+        "mongodb": [
+          {
+            "command": "aggregate",
+            "collection": "documents",
+            "stages": [
+              "PROJECTION_DEFAULT",
+              "IDHACK"
+            ],
+            "returned": 1,
+            "keys_examined": 1,
+            "documents_examined": 1,
+            "server_ms": 1
+          }
+        ],
+        "postgresql": [
+          {
+            "nodes": [
+              "Nested Loop Left Join rows=1.00",
+              "Nested Loop Left Join rows=1.00",
+              "Append rows=1.00",
+              "Index Scan using documents_pkey on documents rows=1.00",
+              "Seq Scan on quarantined_documents rows=0.00",
+              "Index Scan using document_types_raw_idx on document_types t rows=1.00",
+              "Index Scan using dates_raw_idx on dates x rows=1.00"
+            ],
+            "server_ms": 0.522
+          },
+          {
+            "nodes": [
+              "Limit rows=10.00",
+              "Sort rows=10.00",
+              "WindowAgg rows=4200.00",
+              "Subquery Scan on document_values rows=4200.00",
+              "GroupAggregate rows=4200.00",
+              "Sort rows=4200.00",
+              "Nested Loop Semi Join rows=4200.00",
+              "Nested Loop rows=4200.00",
+              "Index Scan using z3_mentions_document on mentions m rows=4352.00",
+              "Index Scan using value_ids_value_raw_idx on value_ids v rows=0.97",
+              "Materialize rows=1.00",
+              "Append rows=1.00",
+              "Index Scan using documents_pkey on documents rows=1.00"
+            ],
+            "server_ms": 14.556
+          },
+          {
+            "nodes": [
+              "Limit rows=0.00",
+              "Unique rows=0.00",
+              "Sort rows=0.00",
+              "Nested Loop rows=0.00",
+              "Index Scan using z3_event_sources_file_key on event_sources s rows=0.00"
+            ],
+            "server_ms": 0.022
+          }
+        ]
+      }
+    },
+    {
+      "name": "v2_common",
+      "op": "V2",
+      "params": {
+        "value_id": "value:6103d9a615f1336019c6"
+      },
+      "covers": "value with 1344 documents: the median for a value opened from a document",
+      "results_equal": true,
+      "cursor_preparation": null,
+      "systems": {
+        "mongodb": {
+          "first_run_ms": 3.77,
+          "times_ms": [
+            2.54,
+            2.3,
+            1.98,
+            2.31,
+            1.8,
+            2.51,
+            1.88,
+            2.7,
+            1.7,
+            2.95
+          ],
+          "successful": 10,
+          "timeouts": 0,
+          "median_ms": 2.31,
+          "max_ms": 2.95,
+          "commands": 2,
+          "response_bytes": 4206
+        },
+        "postgresql": {
+          "first_run_ms": 62.26,
+          "times_ms": [
+            13.7,
+            13.85,
+            13.68,
+            13.27,
+            15.3,
+            13.69,
+            13.4,
+            14.4,
+            13.41,
+            13.91
+          ],
+          "successful": 10,
+          "timeouts": 0,
+          "median_ms": 13.7,
+          "max_ms": 15.3,
+          "commands": 2,
+          "response_bytes": 3933
+        }
+      },
+      "plans": {
+        "mongodb": [
+          {
+            "command": "find",
+            "collection": "values",
+            "stages": [
+              "EXPRESS_IXSCAN (_id_)"
+            ],
+            "returned": 1,
+            "keys_examined": 1,
+            "documents_examined": 1,
+            "server_ms": 0
+          },
+          {
+            "command": "find",
+            "collection": "documents",
+            "stages": [
+              "LIMIT",
+              "PROJECTION_DEFAULT",
+              "FETCH",
+              "IXSCAN (values.v_1_day_-1__id_1)"
+            ],
+            "returned": 21,
+            "keys_examined": 21,
+            "documents_examined": 21,
+            "server_ms": 0
+          }
+        ],
+        "postgresql": [
+          {
+            "nodes": [
+              "Limit rows=1.00",
+              "Nested Loop Semi Join rows=1.00",
+              "Index Scan using value_ids_value_id_idx on value_ids v rows=1.00",
+              "Nested Loop Semi Join rows=1.00",
+              "Index Scan using z3_mentions_value on mentions m rows=1.00",
+              "Append rows=1.00",
+              "Index Scan using documents_pkey on documents rows=1.00"
+            ],
+            "server_ms": 0.036
+          },
+          {
+            "nodes": [
+              "Limit rows=21.00",
+              "Sort rows=21.00",
+              "Hash Left Join rows=1344.00",
+              "Hash Left Join rows=1344.00",
+              "Nested Loop rows=1344.00",
+              "GroupAggregate rows=1344.00",
+              "Sort rows=1344.00",
+              "Nested Loop Semi Join rows=1344.00",
+              "Nested Loop rows=1344.00",
+              "Index Scan using value_ids_value_id_idx on value_ids v rows=1.00",
+              "Index Scan using z3_mentions_value on mentions m rows=1344.00",
+              "Append rows=1.00",
+              "Index Scan using documents_pkey on documents documents_1 rows=1.00",
+              "Append rows=1.00",
+              "Index Scan using documents_pkey on documents rows=1.00",
+              "Seq Scan on quarantined_documents rows=0.00",
+              "Hash rows=6180.00",
+              "Seq Scan on document_types t rows=6180.00",
+              "Hash rows=60850.00",
+              "Seq Scan on dates x rows=60850.00"
+            ],
+            "server_ms": 14.724
+          }
+        ]
+      }
+    },
+    {
+      "name": "v2_large",
+      "op": "V2",
+      "params": {
+        "value_id": "value:84cd9bce3597432d0c15"
+      },
+      "covers": "most frequent value (311773 documents), first page",
+      "results_equal": true,
+      "cursor_preparation": null,
+      "systems": {
+        "mongodb": {
+          "first_run_ms": 5.37,
+          "times_ms": [
+            1.79,
+            2.77,
+            4.18,
+            3.1,
+            2.43,
+            2.67,
+            2.04,
+            2.83,
+            2.42,
+            3.47
+          ],
+          "successful": 10,
+          "timeouts": 0,
+          "median_ms": 2.72,
+          "max_ms": 4.18,
+          "commands": 2,
+          "response_bytes": 4148
+        },
+        "postgresql": {
+          "first_run_ms": 5917.28,
+          "times_ms": [
+            2295.55,
+            1804.24,
+            1817.47,
+            1803.48,
+            1770.49,
+            1781.5,
+            1797.18,
+            1781.56,
+            1796.27,
+            1806.36
+          ],
+          "successful": 10,
+          "timeouts": 0,
+          "median_ms": 1800.33,
+          "max_ms": 2295.55,
+          "commands": 2,
+          "response_bytes": 3875
+        }
+      },
+      "plans": {
+        "mongodb": [
+          {
+            "command": "find",
+            "collection": "values",
+            "stages": [
+              "EXPRESS_IXSCAN (_id_)"
+            ],
+            "returned": 1,
+            "keys_examined": 1,
+            "documents_examined": 1,
+            "server_ms": 0
+          },
+          {
+            "command": "find",
+            "collection": "documents",
+            "stages": [
+              "LIMIT",
+              "PROJECTION_DEFAULT",
+              "FETCH",
+              "IXSCAN (values.v_1_day_-1__id_1)"
+            ],
+            "returned": 21,
+            "keys_examined": 21,
+            "documents_examined": 21,
+            "server_ms": 1
+          }
+        ],
+        "postgresql": [
+          {
+            "nodes": [
+              "Limit rows=1.00",
+              "Nested Loop Semi Join rows=1.00",
+              "Index Scan using value_ids_value_id_idx on value_ids v rows=1.00",
+              "Nested Loop Semi Join rows=1.00",
+              "Index Scan using z3_mentions_value on mentions m rows=1.00",
+              "Append rows=1.00",
+              "Index Scan using documents_pkey on documents rows=1.00"
+            ],
+            "server_ms": 0.068
+          },
+          {
+            "nodes": [
+              "Limit rows=21.00",
+              "Sort rows=21.00",
+              "Hash Left Join rows=311773.00",
+              "Hash Left Join rows=311773.00",
+              "Nested Loop rows=311773.00",
+              "GroupAggregate rows=311773.00",
+              "Sort rows=314168.00",
+              "Nested Loop Semi Join rows=314168.00",
+              "Nested Loop rows=314169.00",
+              "Index Scan using value_ids_value_id_idx on value_ids v rows=9.00",
+              "Index Scan using z3_mentions_value on mentions m rows=34907.67",
+              "Append rows=1.00",
+              "Index Scan using documents_pkey on documents documents_1 rows=1.00",
+              "Index Scan using quarantined_documents_source_id_idx on quarantined_documents quarantined_documents_1 rows=0.50",
+              "Append rows=1.00",
+              "Index Scan using documents_pkey on documents rows=1.00",
+              "Seq Scan on quarantined_documents rows=0.00",
+              "Hash rows=6180.00",
+              "Seq Scan on document_types t rows=6180.00",
+              "Hash rows=60850.00",
+              "Seq Scan on dates x rows=60850.00"
+            ],
+            "server_ms": 2063.761
+          }
+        ]
+      }
+    },
+    {
+      "name": "v2_large_deep",
+      "op": "V2",
+      "params": {
+        "value_id": "value:84cd9bce3597432d0c15"
+      },
+      "covers": "most frequent value, the page after 10,000 documents",
+      "results_equal": true,
+      "cursor_preparation": {
+        "mongodb": {
+          "pages_read": 500,
+          "total_ms": 1348.05
+        },
+        "postgresql": {
+          "pages_read": 500,
+          "total_ms": 904790.94
+        },
+        "same_boundary": [
+          "2018-10-09",
+          768341
+        ]
+      },
+      "systems": {
+        "mongodb": {
+          "first_run_ms": 5.23,
+          "times_ms": [
+            2.56,
+            3.79,
+            1.9,
+            3.22,
+            2.2,
+            2.88,
+            2.16,
+            3.13,
+            2.65,
+            12.69
+          ],
+          "successful": 10,
+          "timeouts": 0,
+          "median_ms": 2.76,
+          "max_ms": 12.69,
+          "commands": 2,
+          "response_bytes": 3913
+        },
+        "postgresql": {
+          "first_run_ms": 1819.83,
+          "times_ms": [
+            1796.59,
+            1770.75,
+            1797.86,
+            1787.85,
+            1813.98,
+            1804.12,
+            1792.72,
+            1778.38,
+            1808.41,
+            1794.06
+          ],
+          "successful": 10,
+          "timeouts": 0,
+          "median_ms": 1795.32,
+          "max_ms": 1813.98,
+          "commands": 2,
+          "response_bytes": 3640
+        }
+      },
+      "plans": {
+        "mongodb": [
+          {
+            "command": "find",
+            "collection": "values",
+            "stages": [
+              "EXPRESS_IXSCAN (_id_)"
+            ],
+            "returned": 1,
+            "keys_examined": 1,
+            "documents_examined": 1,
+            "server_ms": 0
+          },
+          {
+            "command": "find",
+            "collection": "documents",
+            "stages": [
+              "LIMIT",
+              "PROJECTION_DEFAULT",
+              "FETCH",
+              "SORT_MERGE",
+              "FETCH",
+              "IXSCAN (values.v_1_day_-1__id_1)",
+              "IXSCAN (values.v_1_day_-1__id_1)",
+              "IXSCAN (day_-1__id_1)"
+            ],
+            "returned": 21,
+            "keys_examined": 23,
+            "documents_examined": 22,
+            "server_ms": 2
+          }
+        ],
+        "postgresql": [
+          {
+            "nodes": [
+              "Limit rows=1.00",
+              "Nested Loop Semi Join rows=1.00",
+              "Index Scan using value_ids_value_id_idx on value_ids v rows=1.00",
+              "Nested Loop Semi Join rows=1.00",
+              "Index Scan using z3_mentions_value on mentions m rows=1.00",
+              "Append rows=1.00",
+              "Index Scan using documents_pkey on documents rows=1.00"
+            ],
+            "server_ms": 0.071
+          },
+          {
+            "nodes": [
+              "Limit rows=21.00",
+              "Sort rows=21.00",
+              "Hash Left Join rows=301773.00",
+              "Hash Left Join rows=301773.00",
+              "Nested Loop rows=311773.00",
+              "GroupAggregate rows=311773.00",
+              "Sort rows=314168.00",
+              "Nested Loop Semi Join rows=314168.00",
+              "Nested Loop rows=314169.00",
+              "Index Scan using value_ids_value_id_idx on value_ids v rows=9.00",
+              "Index Scan using z3_mentions_value on mentions m rows=34907.67",
+              "Append rows=1.00",
+              "Index Scan using documents_pkey on documents documents_1 rows=1.00",
+              "Index Scan using quarantined_documents_source_id_idx on quarantined_documents quarantined_documents_1 rows=0.50",
+              "Append rows=1.00",
+              "Index Scan using documents_pkey on documents rows=1.00",
+              "Seq Scan on quarantined_documents rows=0.00",
+              "Hash rows=60850.00",
+              "Seq Scan on dates x rows=60850.00",
+              "Hash rows=6180.00",
+              "Seq Scan on document_types t rows=6180.00"
+            ],
+            "server_ms": 2016.968
+          }
+        ]
+      }
+    }
+  ]
+}

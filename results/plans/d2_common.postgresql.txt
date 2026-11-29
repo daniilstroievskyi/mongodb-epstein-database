@@ -1,0 +1,114 @@
+
+        SELECT d.id, d.file_key, d.dataset, d.type_raw, d.type_norm, d.day, d.date_status, d.date_raw, left(d.full_text, 500) AS preview,
+               coalesce(length(d.full_text) > 500, false) AS more
+        FROM z3_ref.documents d WHERE d.id = 427
+
+Nested Loop Left Join  (cost=1.12..14.07 rows=2 width=145) (actual time=0.019..0.024 rows=1.00 loops=1)
+  Buffers: shared hit=11
+  ->  Nested Loop Left Join  (cost=0.71..8.79 rows=2 width=432) (actual time=0.017..0.021 rows=1.00 loops=1)
+        Buffers: shared hit=11
+        ->  Append  (cost=0.43..3.79 rows=2 width=409) (actual time=0.011..0.016 rows=1.00 loops=1)
+              Buffers: shared hit=8
+              ->  Index Scan using documents_pkey on documents  (cost=0.43..2.65 rows=1 width=732) (actual time=0.011..0.011 rows=1.00 loops=1)
+                    Index Cond: (source_id = 427)
+                    Index Searches: 1
+                    Buffers: shared hit=7
+              ->  Seq Scan on quarantined_documents  (cost=0.00..1.14 rows=1 width=86) (actual time=0.004..0.004 rows=0.00 loops=1)
+                    Filter: (source_id = 427)
+                    Rows Removed by Filter: 11
+                    Buffers: shared hit=1
+        ->  Index Scan using document_types_raw_idx on document_types t  (cost=0.28..2.50 rows=1 width=46) (actual time=0.005..0.005 rows=1.00 loops=1)
+              Index Cond: (raw = documents.document_type)
+              Index Searches: 1
+              Buffers: shared hit=3
+  ->  Index Scan using dates_raw_idx on dates x  (cost=0.41..2.63 rows=1 width=26) (actual time=0.000..0.000 rows=0.00 loops=1)
+        Index Cond: (raw = documents.date_raw)
+        Index Searches: 0
+Planning:
+  Buffers: shared hit=5
+Planning Time: 0.212 ms
+Execution Time: 0.037 ms
+
+----------
+
+
+        SELECT value_id, type, text, n, count(*) OVER () AS total FROM z3_ref.document_values
+        WHERE doc = 427 ORDER BY n DESC, value_id COLLATE "C" LIMIT 10
+
+Limit  (cost=294.89..294.92 rows=10 width=100) (actual time=0.056..0.057 rows=3.00 loops=1)
+  Buffers: shared hit=16
+  ->  Sort  (cost=294.89..294.94 rows=20 width=100) (actual time=0.056..0.057 rows=3.00 loops=1)
+        Sort Key: document_values.n DESC, document_values.value_id COLLATE "C"
+        Sort Method: quicksort  Memory: 25kB
+        Buffers: shared hit=16
+        ->  WindowAgg  (cost=294.42..294.46 rows=20 width=100) (actual time=0.053..0.054 rows=3.00 loops=1)
+              Window: w1 AS ()
+              Storage: Memory  Maximum Storage: 17kB
+              Buffers: shared hit=16
+              ->  Subquery Scan on document_values  (cost=293.56..294.21 rows=20 width=60) (actual time=0.049..0.051 rows=3.00 loops=1)
+                    Buffers: shared hit=16
+                    ->  GroupAggregate  (cost=293.56..294.01 rows=20 width=68) (actual time=0.049..0.051 rows=3.00 loops=1)
+                          Group Key: v.value_id, v.type, v.text
+                          Buffers: shared hit=16
+                          ->  Sort  (cost=293.56..293.61 rows=20 width=60) (actual time=0.046..0.047 rows=3.00 loops=1)
+                                Sort Key: v.value_id, v.type, v.text
+                                Sort Method: quicksort  Memory: 25kB
+                                Buffers: shared hit=16
+                                ->  Nested Loop Semi Join  (cost=0.86..293.13 rows=20 width=60) (actual time=0.015..0.022 rows=3.00 loops=1)
+                                      Buffers: shared hit=16
+                                      ->  Nested Loop  (cost=0.43..289.00 rows=20 width=60) (actual time=0.010..0.016 rows=3.00 loops=1)
+                                            Buffers: shared hit=12
+                                            ->  Index Scan using z3_mentions_document on mentions m  (cost=0.43..7.93 rows=129 width=32) (actual time=0.005..0.006 rows=4.00 loops=1)
+                                                  Index Cond: (raw_document_id = 427)
+                                                  Index Searches: 1
+                                                  Buffers: shared hit=4
+                                            ->  Index Scan using value_ids_value_raw_idx on value_ids v  (cost=0.00..2.17 rows=1 width=77) (actual time=0.002..0.002 rows=0.75 loops=4)
+                                                  Index Cond: (value_raw = m.value_raw)
+                                                  Filter: (entity_type = m.entity_type)
+                                                  Rows Removed by Filter: 0
+                                                  Index Searches: 4
+                                                  Buffers: shared hit=8
+                                      ->  Materialize  (cost=0.43..3.80 rows=2 width=31) (actual time=0.002..0.002 rows=1.00 loops=3)
+                                            Storage: Memory  Maximum Storage: 17kB
+                                            Buffers: shared hit=4
+                                            ->  Append  (cost=0.43..3.79 rows=2 width=31) (actual time=0.003..0.003 rows=1.00 loops=1)
+                                                  Buffers: shared hit=4
+                                                  ->  Index Scan using documents_pkey on documents  (cost=0.43..2.65 rows=1 width=30) (actual time=0.003..0.003 rows=1.00 loops=1)
+                                                        Index Cond: (source_id = 427)
+                                                        Index Searches: 1
+                                                        Buffers: shared hit=4
+                                                  ->  Seq Scan on quarantined_documents  (cost=0.00..1.14 rows=1 width=32) (never executed)
+                                                        Filter: (source_id = 427)
+Planning:
+  Buffers: shared hit=3
+Planning Time: 0.324 ms
+Execution Time: 0.087 ms
+
+----------
+
+
+        SELECT DISTINCT s.event_id AS id, e.headline FROM z1.event_sources s JOIN z1.events e ON e.source_id = s.event_id
+        WHERE s.file_key = 'EFTA00000427' AND s.event_id >  -9223372036854775808 ORDER BY s.event_id LIMIT 21
+
+Limit  (cost=34.10..34.18 rows=11 width=48) (actual time=0.006..0.006 rows=0.00 loops=1)
+  Buffers: shared hit=2
+  ->  Unique  (cost=34.10..34.18 rows=11 width=48) (actual time=0.006..0.006 rows=0.00 loops=1)
+        Buffers: shared hit=2
+        ->  Sort  (cost=34.10..34.12 rows=11 width=48) (actual time=0.005..0.006 rows=0.00 loops=1)
+              Sort Key: s.event_id, e.headline
+              Sort Method: quicksort  Memory: 25kB
+              Buffers: shared hit=2
+              ->  Nested Loop  (cost=0.57..33.91 rows=11 width=48) (actual time=0.004..0.004 rows=0.00 loops=1)
+                    Buffers: shared hit=2
+                    ->  Index Scan using z3_event_sources_file_key on event_sources s  (cost=0.29..9.73 rows=11 width=8) (actual time=0.004..0.004 rows=0.00 loops=1)
+                          Index Cond: (file_key = 'EFTA00000427'::text)
+                          Filter: (event_id > '-9223372036854775808'::bigint)
+                          Index Searches: 1
+                          Buffers: shared hit=2
+                    ->  Index Scan using events_pkey on events e  (cost=0.28..2.20 rows=1 width=48) (never executed)
+                          Index Cond: (source_id = s.event_id)
+                          Index Searches: 0
+Planning:
+  Buffers: shared hit=15
+Planning Time: 0.122 ms
+Execution Time: 0.017 ms

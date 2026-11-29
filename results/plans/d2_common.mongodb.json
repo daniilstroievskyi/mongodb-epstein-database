@@ -1,0 +1,203 @@
+[
+ {
+  "explainVersion": "1",
+  "queryPlanner": {
+   "namespace": "z3.documents",
+   "parsedQuery": {
+    "_id": {
+     "$eq": 427
+    }
+   },
+   "indexFilterSet": false,
+   "queryHash": "A271AD3F",
+   "planCacheShapeHash": "A271AD3F",
+   "planCacheKey": "0B0F0D35",
+   "optimizationTimeMillis": 0,
+   "optimizedPipeline": true,
+   "maxIndexedOrSolutionsReached": false,
+   "maxIndexedAndSolutionsReached": false,
+   "maxScansToExplodeReached": false,
+   "prunedSimilarIndexes": false,
+   "winningPlan": {
+    "isCached": false,
+    "stage": "PROJECTION_DEFAULT",
+    "transformBy": {
+     "_id": true,
+     "file_key": true,
+     "dataset": true,
+     "type": true,
+     "day": true,
+     "text": true,
+     "value_count": true,
+     "date": {
+      "status": true,
+      "raw": true
+     },
+     "values": {
+      "$slice": [
+       "$values",
+       {
+        "$const": 10
+       }
+      ]
+     },
+     "events": {
+      "$slice": [
+       {
+        "$filter": {
+         "input": "$events",
+         "as": "this",
+         "cond": {
+          "$const": true
+         }
+        }
+       },
+       {
+        "$const": 21
+       }
+      ]
+     }
+    },
+    "inputStage": {
+     "stage": "IDHACK"
+    }
+   },
+   "rejectedPlans": []
+  },
+  "executionStats": {
+   "executionSuccess": true,
+   "nReturned": 1,
+   "executionTimeMillis": 0,
+   "totalKeysExamined": 1,
+   "totalDocsExamined": 1,
+   "executionStages": {
+    "isCached": false,
+    "stage": "PROJECTION_DEFAULT",
+    "nReturned": 1,
+    "executionTimeMillisEstimate": 0,
+    "works": 2,
+    "advanced": 1,
+    "needTime": 0,
+    "needYield": 0,
+    "saveState": 0,
+    "restoreState": 0,
+    "isEOF": 1,
+    "transformBy": {
+     "_id": true,
+     "file_key": true,
+     "dataset": true,
+     "type": true,
+     "day": true,
+     "text": true,
+     "value_count": true,
+     "date": {
+      "status": true,
+      "raw": true
+     },
+     "values": {
+      "$slice": [
+       "$values",
+       {
+        "$const": 10
+       }
+      ]
+     },
+     "events": {
+      "$slice": [
+       {
+        "$filter": {
+         "input": "$events",
+         "as": "this",
+         "cond": {
+          "$const": true
+         }
+        }
+       },
+       {
+        "$const": 21
+       }
+      ]
+     }
+    },
+    "inputStage": {
+     "stage": "IDHACK",
+     "nReturned": 1,
+     "executionTimeMillisEstimate": 0,
+     "works": 2,
+     "advanced": 1,
+     "needTime": 0,
+     "needYield": 0,
+     "saveState": 0,
+     "restoreState": 0,
+     "isEOF": 1,
+     "keysExamined": 1,
+     "docsExamined": 1
+    }
+   }
+  },
+  "queryShapeHash": "AC1F610AA2C3D9CBFBAFD71C815FF8C6231F091EBE5F68F7F22020ADE1605315",
+  "command": {
+   "aggregate": "documents",
+   "pipeline": [
+    {
+     "$match": {
+      "_id": 427
+     }
+    },
+    {
+     "$project": {
+      "file_key": 1,
+      "dataset": 1,
+      "type": 1,
+      "date.status": 1,
+      "day": 1,
+      "date.raw": 1,
+      "text": 1,
+      "value_count": 1,
+      "values": {
+       "$slice": [
+        "$values",
+        10
+       ]
+      },
+      "events": {
+       "$slice": [
+        {
+         "$filter": {
+          "input": "$events",
+          "cond": {
+           "$literal": true
+          }
+         }
+        },
+        21
+       ]
+      }
+     }
+    }
+   ],
+   "cursor": {},
+   "maxTimeMS": 29999,
+   "$db": "z3"
+  },
+  "serverInfo": {
+   "host": "1f4f179b0743",
+   "port": 27017,
+   "version": "8.0.38",
+   "gitVersion": "b2f7afe3a6838999fd375c7a7ea678189f795568"
+  },
+  "serverParameters": {
+   "internalQueryFacetBufferSizeBytes": 104857600,
+   "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+   "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+   "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+   "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+   "internalQueryProhibitBlockingMergeOnMongoS": 0,
+   "internalQueryMaxAddToSetBytes": 104857600,
+   "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+   "internalQueryFrameworkControl": "trySbeRestricted",
+   "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+  },
+  "ok": 1.0
+ }
+]

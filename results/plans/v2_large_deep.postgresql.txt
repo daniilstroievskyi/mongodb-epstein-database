@@ -1,0 +1,111 @@
+
+        SELECT v.type, v.text FROM z3_ref.value_ids v
+        WHERE v.value_id = 'value:84cd9bce3597432d0c15' AND EXISTS (
+            SELECT 1 FROM z1.mentions m
+            WHERE m.entity_type = v.entity_type AND m.value_raw = v.value_raw
+              AND EXISTS (SELECT 1 FROM z3_ref.documents d WHERE d.id = m.raw_document_id))
+        LIMIT 1
+
+Limit  (cost=0.85..204.63 rows=1 width=25) (actual time=0.054..0.055 rows=1.00 loops=1)
+  Buffers: shared hit=1 read=9
+  ->  Nested Loop Semi Join  (cost=0.85..204.63 rows=1 width=25) (actual time=0.054..0.054 rows=1.00 loops=1)
+        Buffers: shared hit=1 read=9
+        ->  Index Scan using value_ids_value_id_idx on value_ids v  (cost=0.42..2.64 rows=1 width=50) (actual time=0.028..0.028 rows=1.00 loops=1)
+              Index Cond: (value_id = 'value:84cd9bce3597432d0c15'::text)
+              Index Searches: 1
+              Buffers: shared read=4
+        ->  Nested Loop Semi Join  (cost=0.43..201.89 rows=10 width=24) (actual time=0.025..0.025 rows=1.00 loops=1)
+              Buffers: shared hit=1 read=5
+              ->  Index Scan using z3_mentions_value on mentions m  (cost=0.00..190.38 rows=21 width=32) (actual time=0.010..0.010 rows=1.00 loops=1)
+                    Index Cond: (value_raw = v.value_raw)
+                    Filter: (entity_type = v.entity_type)
+                    Index Searches: 1
+                    Buffers: shared read=2
+              ->  Append  (cost=0.43..0.63 rows=2 width=30) (actual time=0.013..0.013 rows=1.00 loops=1)
+                    Buffers: shared hit=1 read=3
+                    ->  Index Scan using documents_pkey on documents  (cost=0.43..0.46 rows=1 width=30) (actual time=0.013..0.013 rows=1.00 loops=1)
+                          Index Cond: (source_id = m.raw_document_id)
+                          Index Searches: 1
+                          Buffers: shared hit=1 read=3
+                    ->  Index Scan using quarantined_documents_source_id_idx on quarantined_documents  (cost=0.14..0.15 rows=1 width=32) (never executed)
+                          Index Cond: (source_id = m.raw_document_id)
+                          Index Searches: 0
+Planning Time: 0.291 ms
+Execution Time: 0.071 ms
+
+----------
+
+
+        SELECT d.id, d.file_key, d.dataset, d.type_raw, d.type_norm, d.day, d.date_status, v.n FROM z3_ref.document_values v JOIN z3_ref.documents d ON d.id = v.doc
+        WHERE v.value_id = 'value:84cd9bce3597432d0c15' AND (d.day < '2018-10-09'::date OR (d.day = '2018-10-09'::date AND d.id > 768341) OR d.day IS NULL)
+        ORDER BY d.day DESC NULLS LAST, d.id LIMIT 21 OFFSET 0
+
+Limit  (cost=2590.12..2590.18 rows=21 width=105) (actual time=2016.905..2016.911 rows=21.00 loops=1)
+  Buffers: shared hit=2611242 read=352091
+  ->  Sort  (cost=2590.12..2618.33 rows=11281 width=105) (actual time=2016.904..2016.909 rows=21.00 loops=1)
+        Sort Key: x.day DESC NULLS LAST, documents.source_id
+        Sort Method: top-N heapsort  Memory: 29kB
+        Buffers: shared hit=2611242 read=352091
+        ->  Hash Left Join  (cost=2211.66..2285.97 rows=11281 width=105) (actual time=1007.300..1969.932 rows=301773.00 loops=1)
+              Hash Cond: (documents.document_type = t.raw)
+              Buffers: shared hit=2611242 read=352091
+              ->  Hash Left Join  (cost=2013.61..2058.28 rows=11281 width=57) (actual time=1006.098..1931.042 rows=301773.00 loops=1)
+                    Hash Cond: (documents.date_raw = x.raw)
+                    Filter: ((x.day < '2018-10-09'::date) OR ((x.day = '2018-10-09'::date) AND (documents.source_id > 768341)) OR (x.day IS NULL))
+                    Rows Removed by Filter: 10000
+                    Buffers: shared hit=2611242 read=352032
+                    ->  Nested Loop  (cost=196.49..203.75 rows=14252 width=60) (actual time=995.930..1852.200 rows=311773.00 loops=1)
+                          Buffers: shared hit=2611242 read=351584
+                          ->  GroupAggregate  (cost=196.06..196.10 rows=2 width=68) (actual time=995.890..1088.767 rows=311773.00 loops=1)
+                                Group Key: m.raw_document_id, v.type, v.text
+                                Buffers: shared hit=1144470 read=259492
+                                ->  Sort  (cost=196.06..196.06 rows=2 width=60) (actual time=995.880..1007.286 rows=314168.00 loops=1)
+                                      Sort Key: m.raw_document_id, v.type, v.text
+                                      Sort Method: quicksort  Memory: 36833kB
+                                      Buffers: shared hit=1144470 read=259492
+                                      ->  Nested Loop Semi Join  (cost=0.85..196.05 rows=2 width=60) (actual time=0.019..953.069 rows=314168.00 loops=1)
+                                            Buffers: shared hit=1144470 read=259492
+                                            ->  Nested Loop  (cost=0.42..193.23 rows=5 width=60) (actual time=0.013..407.911 rows=314169.00 loops=1)
+                                                  Buffers: shared hit=196 read=147089
+                                                  ->  Index Scan using value_ids_value_id_idx on value_ids v  (cost=0.42..2.64 rows=1 width=77) (actual time=0.008..0.039 rows=9.00 loops=1)
+                                                        Index Cond: (value_id = 'value:84cd9bce3597432d0c15'::text)
+                                                        Index Searches: 1
+                                                        Buffers: shared hit=4 read=8
+                                                  ->  Index Scan using z3_mentions_value on mentions m  (cost=0.00..190.38 rows=21 width=32) (actual time=0.006..43.004 rows=34907.67 loops=9)
+                                                        Index Cond: (value_raw = v.value_raw)
+                                                        Filter: (v.entity_type = entity_type)
+                                                        Rows Removed by Filter: 26
+                                                        Index Searches: 9
+                                                        Buffers: shared hit=192 read=147081
+                                            ->  Append  (cost=0.43..0.63 rows=2 width=30) (actual time=0.002..0.002 rows=1.00 loops=314169)
+                                                  Buffers: shared hit=1144274 read=112403
+                                                  ->  Index Scan using documents_pkey on documents documents_1  (cost=0.43..0.46 rows=1 width=30) (actual time=0.001..0.001 rows=1.00 loops=314169)
+                                                        Index Cond: (source_id = m.raw_document_id)
+                                                        Index Searches: 314169
+                                                        Buffers: shared hit=1144273 read=112401
+                                                  ->  Index Scan using quarantined_documents_source_id_idx on quarantined_documents quarantined_documents_1  (cost=0.14..0.15 rows=1 width=32) (actual time=0.007..0.007 rows=0.50 loops=2)
+                                                        Index Cond: (source_id = m.raw_document_id)
+                                                        Index Searches: 2
+                                                        Buffers: shared hit=1 read=2
+                          ->  Append  (cost=0.43..3.79 rows=2 width=52) (actual time=0.002..0.002 rows=1.00 loops=311773)
+                                Buffers: shared hit=1466772 read=92092
+                                ->  Index Scan using documents_pkey on documents  (cost=0.43..2.65 rows=1 width=52) (actual time=0.001..0.001 rows=1.00 loops=311773)
+                                      Index Cond: (source_id = m.raw_document_id)
+                                      Index Searches: 311773
+                                      Buffers: shared hit=1155000 read=92091
+                                ->  Seq Scan on quarantined_documents  (cost=0.00..1.14 rows=1 width=54) (actual time=0.000..0.000 rows=0.00 loops=311773)
+                                      Filter: (source_id = m.raw_document_id)
+                                      Rows Removed by Filter: 11
+                                      Buffers: shared hit=311772 read=1
+                    ->  Hash  (cost=1056.50..1056.50 rows=60850 width=26) (actual time=10.132..10.132 rows=60850.00 loops=1)
+                          Buckets: 65536  Batches: 1  Memory Usage: 4007kB
+                          Buffers: shared read=448
+                          ->  Seq Scan on dates x  (cost=0.00..1056.50 rows=60850 width=26) (actual time=0.301..3.570 rows=60850.00 loops=1)
+                                Buffers: shared read=448
+              ->  Hash  (cost=120.80..120.80 rows=6180 width=46) (actual time=1.194..1.194 rows=6180.00 loops=1)
+                    Buckets: 8192  Batches: 1  Memory Usage: 536kB
+                    Buffers: shared read=59
+                    ->  Seq Scan on document_types t  (cost=0.00..120.80 rows=6180 width=46) (actual time=0.101..0.474 rows=6180.00 loops=1)
+                          Buffers: shared read=59
+Planning Time: 0.394 ms
+Execution Time: 2016.968 ms

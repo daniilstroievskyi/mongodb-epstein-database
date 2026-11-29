@@ -1,0 +1,6 @@
+duckdb==1.5.5
+huggingface_hub==1.31.0
+numpy==2.5.5
+psycopg[binary]==3.3.6
+pymongo==4.20.2
+pytest==9.2.0

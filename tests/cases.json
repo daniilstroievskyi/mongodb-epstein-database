@@ -1,0 +1,618 @@
+{
+  "snapshot": "133ef9f0a539-310e8fc9e7ae-z3-model-1",
+  "selection": "python -m z3.check select",
+  "cases": [
+    {
+      "name": "d2_many_values",
+      "op": "D2",
+      "params": {
+        "document_id": "document:1433609"
+      },
+      "pages": 1,
+      "covers": "document with the most values (4200)"
+    },
+    {
+      "name": "d2_v1_many_values",
+      "op": "D2+V1",
+      "params": {
+        "document_id": "document:1433609"
+      },
+      "pages": 1,
+      "covers": "D2 preview continued by V1 to the end, largest document"
+    },
+    {
+      "name": "d2_v1_some_values",
+      "op": "D2+V1",
+      "params": {
+        "document_id": "document:476"
+      },
+      "pages": 1,
+      "covers": "D2 preview continued by V1, 34 values, last page incomplete"
+    },
+    {
+      "name": "d2_bare",
+      "op": "D2",
+      "params": {
+        "document_id": "document:2"
+      },
+      "pages": 1,
+      "covers": "document without values and without a date"
+    },
+    {
+      "name": "d2_many_events",
+      "op": "D2",
+      "params": {
+        "document_id": "document:932816"
+      },
+      "pages": "all",
+      "covers": "document with the most related events (352), all event pages",
+      "list": "events"
+    },
+    {
+      "name": "d2_missing",
+      "op": "D2",
+      "params": {
+        "document_id": "document:1528460"
+      },
+      "pages": 1,
+      "covers": "nonexistent document ID"
+    },
+    {
+      "name": "d2_bad_id",
+      "op": "D2",
+      "params": {
+        "document_id": "doc:1"
+      },
+      "pages": 1,
+      "covers": "malformed ID (input error)"
+    },
+    {
+      "name": "d3_many_chunks",
+      "op": "D3",
+      "params": {
+        "document_id": "document:1329618"
+      },
+      "pages": "all",
+      "covers": "document with the most chunks (2499), all pages"
+    },
+    {
+      "name": "d3_some_values",
+      "op": "D3",
+      "params": {
+        "document_id": "document:476"
+      },
+      "pages": "all",
+      "covers": "ordinary document, all chunk pages"
+    },
+    {
+      "name": "d3_missing",
+      "op": "D3",
+      "params": {
+        "document_id": "document:1528460"
+      },
+      "pages": 1,
+      "covers": "nonexistent document ID"
+    },
+    {
+      "name": "v1_many_values",
+      "op": "V1",
+      "params": {
+        "document_id": "document:1433609"
+      },
+      "pages": "all",
+      "covers": "all values of the largest document"
+    },
+    {
+      "name": "v1_type",
+      "op": "V1",
+      "params": {
+        "document_id": "document:1433609",
+        "type": " Person "
+      },
+      "pages": "all",
+      "covers": "type filter, normalized input"
+    },
+    {
+      "name": "v1_missing",
+      "op": "V1",
+      "params": {
+        "document_id": "document:1528460"
+      },
+      "pages": 1,
+      "covers": "nonexistent document ID"
+    },
+    {
+      "name": "v1_bad_type",
+      "op": "V1",
+      "params": {
+        "document_id": "document:1433609",
+        "type": "date"
+      },
+      "pages": 1,
+      "covers": "unsupported value type (input error)"
+    },
+    {
+      "name": "d1_same_day",
+      "op": "D1",
+      "params": {
+        "dataset": "DataSet10",
+        "date_from": "2011-03-07",
+        "date_to": "2011-03-08"
+      },
+      "pages": "all",
+      "covers": "199 documents with the same date: ties, last page incomplete"
+    },
+    {
+      "name": "d1_undated",
+      "op": "D1",
+      "params": {
+        "dataset": "FBIVault",
+        "undated_only": true
+      },
+      "pages": "all",
+      "covers": "documents without a usable date (21)"
+    },
+    {
+      "name": "d1_type",
+      "op": "D1",
+      "params": {
+        "type": "  EMAIL "
+      },
+      "pages": 2,
+      "covers": "type filter written in another case and spacing"
+    },
+    {
+      "name": "d1_all",
+      "op": "D1",
+      "params": {},
+      "pages": 2,
+      "covers": "no filter: newest documents first"
+    },
+    {
+      "name": "d1_empty",
+      "op": "D1",
+      "params": {
+        "dataset": "DataSet10",
+        "date_from": "1900-01-01",
+        "date_to": "1900-01-02"
+      },
+      "pages": 1,
+      "covers": "empty result"
+    },
+    {
+      "name": "d1_half_period",
+      "op": "D1",
+      "params": {
+        "date_from": "2009-01-01"
+      },
+      "pages": 1,
+      "covers": "period without its end (input error)"
+    },
+    {
+      "name": "v2_smallest",
+      "op": "V2",
+      "params": {
+        "value_id": "value:0000222dcdb0c3ee00c4"
+      },
+      "pages": "all",
+      "covers": "smallest value history (1 document)"
+    },
+    {
+      "name": "v2_multi_page",
+      "op": "V2",
+      "params": {
+        "value_id": "value:00276a6563e7825e96bf"
+      },
+      "pages": "all",
+      "covers": "history of 44 documents read to the end"
+    },
+    {
+      "name": "v2_largest_deep",
+      "op": "V2",
+      "params": {
+        "value_id": "value:84cd9bce3597432d0c15"
+      },
+      "pages": 2,
+      "covers": "largest history (311773 documents): pages 500-501, after 10,000 documents",
+      "deep_page": 501
+    },
+    {
+      "name": "v2_largest_filtered",
+      "op": "V2",
+      "params": {
+        "value_id": "value:84cd9bce3597432d0c15",
+        "dataset": "DataSet10",
+        "date_from": "2011-01-01",
+        "date_to": "2012-01-01"
+      },
+      "pages": 2,
+      "covers": "largest history with dataset and year"
+    },
+    {
+      "name": "v2_largest_undated",
+      "op": "V2",
+      "params": {
+        "value_id": "value:84cd9bce3597432d0c15",
+        "undated_only": true
+      },
+      "pages": 2,
+      "covers": "largest history, documents without a date"
+    },
+    {
+      "name": "v2_empty",
+      "op": "V2",
+      "params": {
+        "value_id": "value:84cd9bce3597432d0c15",
+        "date_from": "1900-01-01",
+        "date_to": "1900-01-02"
+      },
+      "pages": 1,
+      "covers": "empty result"
+    },
+    {
+      "name": "v2_missing",
+      "op": "V2",
+      "params": {
+        "value_id": "value:00000000000000000000"
+      },
+      "pages": 1,
+      "covers": "nonexistent value ID"
+    },
+    {
+      "name": "v3_smallest",
+      "op": "V3",
+      "params": {
+        "value_id": "value:0000222dcdb0c3ee00c4"
+      },
+      "pages": 1,
+      "covers": "summary of the smallest history"
+    },
+    {
+      "name": "v3_multi_page",
+      "op": "V3",
+      "params": {
+        "value_id": "value:00276a6563e7825e96bf"
+      },
+      "pages": 1,
+      "covers": "summary of a medium history"
+    },
+    {
+      "name": "v3_largest",
+      "op": "V3",
+      "params": {
+        "value_id": "value:84cd9bce3597432d0c15"
+      },
+      "pages": 1,
+      "covers": "exact summary of the largest history"
+    },
+    {
+      "name": "v3_missing",
+      "op": "V3",
+      "params": {
+        "value_id": "value:00000000000000000000"
+      },
+      "pages": 1,
+      "covers": "nonexistent value ID"
+    },
+    {
+      "name": "k1_one_day",
+      "op": "K1",
+      "params": {
+        "mode": "range",
+        "date_from": "2011-07-06",
+        "date_to": "2011-07-07"
+      },
+      "pages": "all",
+      "covers": "one-day event:5455"
+    },
+    {
+      "name": "k1_multi_day_inside",
+      "op": "K1",
+      "params": {
+        "mode": "range",
+        "date_from": "2013-02-02",
+        "date_to": "2013-02-03"
+      },
+      "pages": "all",
+      "covers": "longest event:5835 (13 days) overlaps a day after its start"
+    },
+    {
+      "name": "k1_boundary_before",
+      "op": "K1",
+      "params": {
+        "mode": "range",
+        "date_from": "2013-01-31",
+        "date_to": "2013-02-01"
+      },
+      "pages": "all",
+      "covers": "period ends where event:5835 starts (excluded)"
+    },
+    {
+      "name": "k1_boundary_after",
+      "op": "K1",
+      "params": {
+        "mode": "range",
+        "date_from": "2013-02-14",
+        "date_to": "2013-02-15"
+      },
+      "pages": "all",
+      "covers": "period starts the day after event:5835 ends (excluded)"
+    },
+    {
+      "name": "k1_last_day",
+      "op": "K1",
+      "params": {
+        "mode": "range",
+        "date_from": "2013-02-13",
+        "date_to": "2013-02-14"
+      },
+      "pages": "all",
+      "covers": "period is the last day of event:5835 (included)"
+    },
+    {
+      "name": "k1_busiest",
+      "op": "K1",
+      "params": {
+        "mode": "range",
+        "date_from": "2013-11-06",
+        "date_to": "2013-12-07"
+      },
+      "pages": "all",
+      "covers": "31-day period with the most events (119)"
+    },
+    {
+      "name": "k1_busiest_type",
+      "op": "K1",
+      "params": {
+        "mode": "range",
+        "type": "meeting",
+        "date_from": "2013-11-06",
+        "date_to": "2013-12-07"
+      },
+      "pages": "all",
+      "covers": "the same period with a type filter"
+    },
+    {
+      "name": "k1_empty",
+      "op": "K1",
+      "params": {
+        "mode": "range",
+        "date_from": "1900-01-01",
+        "date_to": "1900-01-02"
+      },
+      "pages": 1,
+      "covers": "empty result"
+    },
+    {
+      "name": "k1_undated",
+      "op": "K1",
+      "params": {
+        "mode": "undated"
+      },
+      "pages": "all",
+      "covers": "events without a usable start"
+    },
+    {
+      "name": "k1_invalid_interval",
+      "op": "K1",
+      "params": {
+        "mode": "invalid_interval"
+      },
+      "pages": "all",
+      "covers": "invalid intervals: none in the source (also covered by the synthetic test)"
+    },
+    {
+      "name": "k1_too_long",
+      "op": "K1",
+      "params": {
+        "mode": "range",
+        "date_from": "2005-01-01",
+        "date_to": "2005-02-02"
+      },
+      "pages": 1,
+      "covers": "period over 31 days (input error)"
+    },
+    {
+      "name": "k2_most_sources",
+      "op": "K2",
+      "params": {
+        "event_id": "event:7914"
+      },
+      "pages": "all",
+      "covers": "event with the most sources (29), all source pages",
+      "list": "sources"
+    },
+    {
+      "name": "k2_most_participants",
+      "op": "K2",
+      "params": {
+        "event_id": "event:8345"
+      },
+      "pages": "all",
+      "covers": "event with the most participants (35), all pages",
+      "list": "participants"
+    },
+    {
+      "name": "k2_unresolved_source",
+      "op": "K2",
+      "params": {
+        "event_id": "event:5456"
+      },
+      "pages": "all",
+      "covers": "event with a source that matches no document",
+      "list": "sources"
+    },
+    {
+      "name": "k2_missing",
+      "op": "K2",
+      "params": {
+        "event_id": "event:8493"
+      },
+      "pages": 1,
+      "covers": "nonexistent event ID"
+    },
+    {
+      "name": "f1_document",
+      "op": "F1",
+      "params": {
+        "document_id": "document:1519411"
+      },
+      "pages": "all",
+      "covers": "document with the most transactions (254), all pages"
+    },
+    {
+      "name": "f1_zero_amount",
+      "op": "F1",
+      "params": {
+        "document_id": "document:1399703"
+      },
+      "pages": "all",
+      "covers": "transactions with a zero amount"
+    },
+    {
+      "name": "f1_negative_amount",
+      "op": "F1",
+      "params": {
+        "document_id": "document:582418"
+      },
+      "pages": "all",
+      "covers": "transactions with a negative amount"
+    },
+    {
+      "name": "f1_missing_amount",
+      "op": "F1",
+      "params": {
+        "document_id": "document:1415771"
+      },
+      "pages": "all",
+      "covers": "transactions with a missing amount"
+    },
+    {
+      "name": "f1_year_currency",
+      "op": "F1",
+      "params": {
+        "date_from": "2010-01-01",
+        "date_to": "2011-01-01",
+        "currency": "USD"
+      },
+      "pages": 2,
+      "covers": "busiest year in the main currency"
+    },
+    {
+      "name": "f1_undated",
+      "op": "F1",
+      "params": {
+        "dataset": "DataSet11",
+        "undated_only": true
+      },
+      "pages": "all",
+      "covers": "transactions without a usable date"
+    },
+    {
+      "name": "f1_all",
+      "op": "F1",
+      "params": {},
+      "pages": 2,
+      "covers": "no filter"
+    },
+    {
+      "name": "f1_empty",
+      "op": "F1",
+      "params": {
+        "date_from": "1900-01-01",
+        "date_to": "1900-01-02"
+      },
+      "pages": 1,
+      "covers": "empty result"
+    },
+    {
+      "name": "f1_missing_document",
+      "op": "F1",
+      "params": {
+        "document_id": "document:1528460"
+      },
+      "pages": 1,
+      "covers": "nonexistent document ID"
+    },
+    {
+      "name": "f2_all",
+      "op": "F2",
+      "params": {},
+      "pages": 1,
+      "covers": "all groups: exact sums against the source rows"
+    },
+    {
+      "name": "f2_year_currency",
+      "op": "F2",
+      "params": {
+        "date_from": "2010-01-01",
+        "date_to": "2011-01-01",
+        "currency": "USD"
+      },
+      "pages": 1,
+      "covers": "busiest year in the main currency"
+    },
+    {
+      "name": "f2_undated",
+      "op": "F2",
+      "params": {
+        "undated_only": true
+      },
+      "pages": 1,
+      "covers": "groups of transactions without a date (month missing)"
+    },
+    {
+      "name": "f2_empty",
+      "op": "F2",
+      "params": {
+        "date_from": "1900-01-01",
+        "date_to": "1900-01-02"
+      },
+      "pages": 1,
+      "covers": "empty result"
+    }
+  ],
+  "benchmark": [
+    {
+      "name": "d2_common",
+      "op": "D2",
+      "params": {
+        "document_id": "document:427"
+      },
+      "covers": "document with the median number of values (3)"
+    },
+    {
+      "name": "d2_large",
+      "op": "D2",
+      "params": {
+        "document_id": "document:1433609"
+      },
+      "covers": "document with the most values (4200)"
+    },
+    {
+      "name": "v2_common",
+      "op": "V2",
+      "params": {
+        "value_id": "value:6103d9a615f1336019c6"
+      },
+      "covers": "value with 1344 documents: the median for a value opened from a document"
+    },
+    {
+      "name": "v2_large",
+      "op": "V2",
+      "params": {
+        "value_id": "value:84cd9bce3597432d0c15"
+      },
+      "covers": "most frequent value (311773 documents), first page"
+    },
+    {
+      "name": "v2_large_deep",
+      "op": "V2",
+      "params": {
+        "value_id": "value:84cd9bce3597432d0c15"
+      },
+      "after_documents": 10000,
+      "covers": "most frequent value, the page after 10,000 documents"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+# Secrets: only the template .env.example is committed
+.env
+
+# Source data (README step 3 downloads it) and temporary build files
+data/
+work/
+
+# Python
+.venv/
+__pycache__/
+.pytest_cache/
+
+# Submission archives
+*.zip

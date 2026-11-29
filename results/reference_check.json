@@ -1,0 +1,20 @@
+{
+  "snapshot": "133ef9f0a539-310e8fc9e7ae-z3-model-1",
+  "problems": {
+    "chunks: document missing": 0,
+    "communication_records: resolved document missing or with another file_key": 0,
+    "document_texts: not the same IDs as documents": 0,
+    "documents.events differ from resolved event sources": 0,
+    "documents.events: event missing": 0,
+    "documents.values: value missing or with other type/text": 0,
+    "documents: event_count differs from events": 0,
+    "documents: value_count differs from values": 0,
+    "events.sources: resolved document missing or with another file_key": 0,
+    "events.sources: unresolved but the file_key exists": 0,
+    "mentions: confirmed but document or value missing": 0,
+    "mentions: document_not_found but the document exists": 0,
+    "transactions: resolved document missing or with another file_key": 0,
+    "values: docs/mentions differ from the documents": 0,
+    "values: mentions differ from confirmed mentions": 0
+  }
+}
