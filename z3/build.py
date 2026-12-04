@@ -362,7 +362,7 @@ def by(*fields) -> IndexModel:
     return IndexModel([(f[:-1], DESC) if f.endswith("-") else (f, ASC) for f in fields])
 
 
-INDEXES = {
+INDEXES = { 
     "documents": [
         IndexModel([("file_key", ASC)], unique=True),
         by("day-", "_id"), by("dataset", "day-", "_id"), by("type.norm", "day-", "_id"),
